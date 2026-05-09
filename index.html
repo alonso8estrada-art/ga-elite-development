@@ -1,0 +1,847 @@
+TEST_PASTE_OK<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GA Elite Development — Premier Construction & General Contracting</title>
+<meta name="description" content="GA Elite Development LLC delivers premium residential construction, remodeling, and general contracting services. Built on craftsmanship, integrity, and elite execution." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0a;
+  --bg-2:#111111;
+  --bg-3:#161616;
+  --card:#1a1a1a;
+  --line:rgba(255,255,255,0.08);
+  --line-2:rgba(255,255,255,0.14);
+  --text:#f5f5f5;
+  --muted:#a3a3a3;
+  --dim:#737373;
+  --accent:#f5b400;
+  --accent-2:#ffcc33;
+  --accent-soft:rgba(245,180,0,0.12);
+  --max:1200px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Manrope',system-ui,-apple-system,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.container{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+/* Display heading style */
+.display{
+  font-family:'Bebas Neue',sans-serif;
+  letter-spacing:0.02em;
+  line-height:0.95;
+  font-weight:400;
+}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:14px 26px;border-radius:2px;
+  font-weight:600;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;
+  transition:all .25s ease;cursor:pointer;border:none;
+}
+.btn-primary{background:var(--accent);color:#0a0a0a}
+.btn-primary:hover{background:var(--accent-2);transform:translateY(-2px);box-shadow:0 12px 30px rgba(245,180,0,0.25)}
+.btn-ghost{background:transparent;color:#fff;border:1px solid var(--line-2)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn .arr{transition:transform .25s ease}
+.btn:hover .arr{transform:translateX(4px)}
+
+/* ========= NAV ========= */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  background:rgba(10,10,10,0.7);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;
+  transition:all .3s ease;
+}
+.nav.scrolled{background:rgba(10,10,10,0.92);border-bottom-color:var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;max-width:var(--max);margin:0 auto}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px;letter-spacing:0.02em}
+.logo-mark{
+  width:38px;height:38px;display:grid;place-items:center;
+  background:var(--accent);color:#0a0a0a;font-family:'Bebas Neue';font-size:22px;
+  border-radius:2px;
+}
+.logo span.elite{color:var(--accent)}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{font-size:14px;color:var(--muted);font-weight:500;transition:color .2s ease;position:relative}
+.nav-links a:hover{color:#fff}
+.nav-links a::after{content:'';position:absolute;bottom:-6px;left:0;width:0;height:2px;background:var(--accent);transition:width .25s ease}
+.nav-links a:hover::after{width:100%}
+.nav-cta{display:flex;align-items:center;gap:14px}
+.menu-btn{display:none;background:none;border:none;color:#fff;font-size:24px;cursor:pointer}
+
+/* ========= HERO ========= */
+.hero{
+  position:relative;min-height:100vh;display:flex;align-items:center;
+  background:
+    linear-gradient(180deg,rgba(10,10,10,0.55) 0%,rgba(10,10,10,0.85) 70%,#0a0a0a 100%),
+    url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1920&q=80') center/cover no-repeat;
+  padding:140px 0 80px;
+  overflow:hidden;
+}
+.hero::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at top right,rgba(245,180,0,0.12),transparent 60%);
+  pointer-events:none;
+}
+.hero-content{position:relative;z-index:2;max-width:880px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);
+  margin-bottom:24px;font-weight:600;
+}
+.eyebrow::before{content:'';width:32px;height:1px;background:var(--accent)}
+.hero h1{
+  font-size:clamp(48px,8vw,108px);
+  margin-bottom:28px;
+  background:linear-gradient(180deg,#fff 30%,#a3a3a3 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero h1 .accent{color:var(--accent);-webkit-text-fill-color:var(--accent)}
+.hero p.lead{font-size:clamp(16px,1.6vw,19px);color:var(--muted);max-width:620px;margin-bottom:40px}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap}
+
+.hero-stats{
+  position:relative;z-index:2;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+  margin-top:90px;border-top:1px solid var(--line);padding-top:40px;
+}
+.stat{padding:0 24px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:none}
+.stat .num{font-family:'Bebas Neue';font-size:54px;color:var(--accent);line-height:1}
+.stat .lbl{font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:var(--dim);margin-top:8px}
+
+/* ========= SECTIONS ========= */
+section{padding:120px 0;position:relative}
+.section-head{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;margin-bottom:80px;align-items:end}
+.section-head .left{}
+.section-head h2{
+  font-size:clamp(40px,5vw,72px);margin-top:14px;
+}
+.section-head h2 .accent{color:var(--accent)}
+.section-head .right p{color:var(--muted);font-size:17px;line-height:1.7}
+
+/* ========= ABOUT ========= */
+.about{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:80px;align-items:center}
+.about-img{
+  position:relative;height:560px;border-radius:4px;overflow:hidden;
+  background:url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1200&q=80') center/cover no-repeat;
+}
+.about-img::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,transparent 60%,rgba(245,180,0,0.18));
+}
+.about-badge{
+  position:absolute;bottom:24px;left:24px;
+  background:var(--accent);color:#0a0a0a;
+  padding:18px 24px;font-family:'Bebas Neue';font-size:32px;line-height:1;
+  display:flex;align-items:baseline;gap:10px;
+}
+.about-badge small{font-family:'Manrope';font-size:11px;text-transform:uppercase;letter-spacing:0.15em;font-weight:600}
+.about h2{font-size:clamp(36px,4.5vw,56px);margin-bottom:24px}
+.about h2 .accent{color:var(--accent)}
+.about p{color:var(--muted);font-size:17px;margin-bottom:20px}
+.about ul{list-style:none;margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.about ul li{display:flex;align-items:flex-start;gap:12px;font-size:15px}
+.about ul li::before{
+  content:'';flex-shrink:0;width:18px;height:18px;margin-top:3px;
+  background:var(--accent);
+  clip-path:polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0, 43% 62%);
+}
+
+/* ========= SERVICES ========= */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.service{
+  position:relative;padding:48px 36px;
+  background:var(--card);
+  border:1px solid var(--line);
+  transition:all .35s ease;
+  overflow:hidden;
+}
+.service::before{
+  content:'';position:absolute;top:0;left:0;width:0;height:3px;background:var(--accent);
+  transition:width .4s ease;
+}
+.service:hover{transform:translateY(-6px);border-color:var(--line-2);background:#1f1f1f}
+.service:hover::before{width:100%}
+.service-num{
+  font-family:'Bebas Neue';font-size:14px;letter-spacing:0.2em;color:var(--dim);margin-bottom:24px
+}
+.service-icon{
+  width:64px;height:64px;display:grid;place-items:center;
+  background:var(--accent-soft);color:var(--accent);
+  margin-bottom:28px;border-radius:2px;
+}
+.service h3{font-size:24px;font-weight:700;margin-bottom:14px}
+.service p{color:var(--muted);font-size:15px;margin-bottom:28px}
+.service ul{list-style:none;margin-bottom:32px}
+.service ul li{
+  font-size:14px;color:var(--muted);padding:8px 0;
+  border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;
+}
+.service ul li:last-child{border-bottom:none}
+.service ul li::before{content:'+';color:var(--accent);font-weight:700}
+.service .more{
+  display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;
+  letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);
+}
+
+/* ========= PROCESS ========= */
+.process{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:60px}
+.step{padding:36px 28px 36px 0;border-right:1px solid var(--line);position:relative}
+.step:last-child{border-right:none}
+.step-num{
+  font-family:'Bebas Neue';font-size:64px;color:var(--accent);line-height:1;margin-bottom:24px;
+  display:inline-block;position:relative;
+}
+.step-num::after{content:'';position:absolute;bottom:6px;right:-14px;width:6px;height:6px;background:var(--accent);border-radius:50%}
+.step h4{font-size:20px;margin-bottom:12px}
+.step p{color:var(--muted);font-size:14px}
+
+/* ========= PROJECTS ========= */
+.projects{background:var(--bg)}
+.projects-grid{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:240px;gap:18px}
+.project{
+  position:relative;overflow:hidden;border-radius:2px;
+  background:var(--card);cursor:pointer;
+}
+.project img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .8s ease;
+}
+.project:hover img{transform:scale(1.08)}
+.project::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 40%,rgba(10,10,10,0.92) 100%);
+}
+.project-info{
+  position:absolute;bottom:0;left:0;right:0;padding:24px;z-index:2;
+  transform:translateY(10px);transition:transform .3s ease;
+}
+.project:hover .project-info{transform:translateY(0)}
+.project-tag{font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.project h4{font-size:20px;margin-top:8px;color:#fff}
+.p-1{grid-column:span 3;grid-row:span 2}
+.p-2{grid-column:span 3}
+.p-3{grid-column:span 3}
+.p-4{grid-column:span 2;grid-row:span 2}
+.p-5{grid-column:span 2}
+.p-6{grid-column:span 2}
+.p-7{grid-column:span 2}
+.p-8{grid-column:span 2}
+
+/* ========= TESTIMONIALS ========= */
+.testimonials{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.t-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px}
+.t-card{
+  padding:40px 32px;background:var(--card);border:1px solid var(--line);
+  position:relative;transition:all .3s ease;
+}
+.t-card:hover{border-color:var(--accent)}
+.t-card .quote-mark{
+  font-family:'Bebas Neue';font-size:80px;color:var(--accent);line-height:0.5;margin-bottom:16px;display:block;
+}
+.t-card p{color:var(--muted);font-size:16px;margin-bottom:28px;line-height:1.7}
+.t-meta{display:flex;align-items:center;gap:14px;padding-top:24px;border-top:1px solid var(--line)}
+.t-avatar{
+  width:48px;height:48px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),#d97706);
+  display:grid;place-items:center;color:#0a0a0a;font-weight:800;font-size:16px;
+}
+.t-meta .name{font-weight:700;font-size:15px}
+.t-meta .role{font-size:13px;color:var(--dim)}
+
+/* ========= CTA BANNER ========= */
+.cta{
+  background:
+    linear-gradient(135deg,rgba(10,10,10,0.85),rgba(10,10,10,0.55)),
+    url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1920&q=80') center/cover no-repeat fixed;
+  padding:120px 0;text-align:center;position:relative;overflow:hidden;
+}
+.cta-eyebrow{color:var(--accent);font-size:13px;letter-spacing:0.25em;text-transform:uppercase;font-weight:600;margin-bottom:24px}
+.cta h2{font-size:clamp(40px,6vw,80px);margin-bottom:32px;max-width:900px;margin-left:auto;margin-right:auto}
+.cta h2 .accent{color:var(--accent)}
+.cta p{color:#d4d4d4;font-size:18px;max-width:640px;margin:0 auto 40px}
+
+/* ========= CONTACT ========= */
+.contact{background:var(--bg)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:80px}
+.contact h2{font-size:clamp(40px,5vw,64px);margin-bottom:24px}
+.contact h2 .accent{color:var(--accent)}
+.contact .lead{color:var(--muted);font-size:17px;margin-bottom:48px}
+.info-list{list-style:none}
+.info-list li{display:flex;gap:18px;padding:24px 0;border-bottom:1px solid var(--line)}
+.info-list li:first-child{border-top:1px solid var(--line)}
+.info-icon{
+  width:48px;height:48px;flex-shrink:0;display:grid;place-items:center;
+  background:var(--accent-soft);color:var(--accent);border-radius:2px;
+}
+.info-list .lbl{font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--dim);margin-bottom:4px;font-weight:600}
+.info-list .val{font-size:17px;font-weight:500}
+.form{
+  background:var(--card);padding:48px;border:1px solid var(--line);
+}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.form-group{margin-bottom:18px}
+.form-group label{
+  display:block;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--dim);margin-bottom:10px;font-weight:600;
+}
+.form-group input,.form-group select,.form-group textarea{
+  width:100%;padding:14px 16px;
+  background:var(--bg-2);border:1px solid var(--line);
+  color:var(--text);font-family:inherit;font-size:15px;
+  border-radius:2px;transition:border-color .2s ease;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{
+  outline:none;border-color:var(--accent);
+}
+.form-group textarea{resize:vertical;min-height:120px}
+.form .btn{width:100%;justify-content:center;margin-top:8px}
+
+/* ========= FOOTER ========= */
+footer{background:#050505;padding:80px 0 32px;border-top:1px solid var(--line)}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:60px}
+footer h5{font-size:13px;letter-spacing:0.18em;text-transform:uppercase;color:#fff;margin-bottom:20px;font-weight:700}
+footer ul{list-style:none}
+footer ul li{padding:6px 0}
+footer ul li a{color:var(--dim);font-size:14px;transition:color .2s ease}
+footer ul li a:hover{color:var(--accent)}
+.footer-about p{color:var(--muted);font-size:14px;margin-top:18px;max-width:340px}
+.socials{display:flex;gap:10px;margin-top:24px}
+.socials a{
+  width:40px;height:40px;display:grid;place-items:center;
+  background:var(--card);border:1px solid var(--line);
+  color:var(--muted);transition:all .25s ease;
+}
+.socials a:hover{background:var(--accent);color:#0a0a0a;border-color:var(--accent)}
+.copyright{
+  padding-top:32px;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;
+  color:var(--dim);font-size:13px;
+}
+
+/* ========= RESPONSIVE ========= */
+@media (max-width: 980px){
+  .nav-links{display:none}
+  .nav-cta .btn{display:none}
+  .menu-btn{display:block}
+  .nav-links.open{
+    display:flex;flex-direction:column;gap:0;
+    position:absolute;top:100%;left:0;right:0;
+    background:rgba(10,10,10,0.98);padding:24px;border-top:1px solid var(--line);
+  }
+  .nav-links.open li{padding:12px 0;border-bottom:1px solid var(--line)}
+  .section-head{grid-template-columns:1fr;gap:24px}
+  .about-grid{grid-template-columns:1fr;gap:48px}
+  .about-img{height:400px}
+  .about ul{grid-template-columns:1fr}
+  .services-grid{grid-template-columns:1fr}
+  .process-grid{grid-template-columns:1fr 1fr}
+  .step{border-right:none;border-bottom:1px solid var(--line);padding:24px 0}
+  .projects-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:200px}
+  .p-1,.p-2,.p-3,.p-4,.p-5,.p-6,.p-7,.p-8{grid-column:span 1;grid-row:span 1}
+  .p-1,.p-4{grid-row:span 2}
+  .t-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr;gap:48px}
+  .form{padding:32px 24px}
+  .form-row{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:32px}
+  .hero-stats{grid-template-columns:1fr 1fr;gap:24px;border:none;padding-top:32px}
+  .stat{border-right:none;padding:16px 0;border-bottom:1px solid var(--line)}
+  section{padding:80px 0}
+  .cta{background-attachment:scroll}
+}
+@media (max-width: 540px){
+  .footer-grid{grid-template-columns:1fr}
+  .copyright{justify-content:center;text-align:center}
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .hero-actions .btn{justify-content:center}
+}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="logo">
+      <span class="logo-mark">GA</span>
+      <span>GA <span class="elite">Elite</span> Development</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-primary">Get a Quote <span class="arr">→</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="container">
+    <div class="hero-content">
+      <span class="eyebrow">Premier General Contractor</span>
+      <h1 class="display">Building <span class="accent">Elite</span><br/>Spaces. Built To<br/>Last A Lifetime.</h1>
+      <p class="lead">From custom homes to full renovations, GA Elite Development delivers craftsmanship that stands the test of time. Licensed, insured, and committed to elite execution on every project we touch.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Start Your Project <span class="arr">→</span></a>
+        <a href="#projects" class="btn btn-ghost">View Our Work</a>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat"><div class="num">15+</div><div class="lbl">Years Experience</div></div>
+      <div class="stat"><div class="num">200+</div><div class="lbl">Projects Completed</div></div>
+      <div class="stat"><div class="num">100%</div><div class="lbl">Licensed & Insured</div></div>
+      <div class="stat"><div class="num">4.9★</div><div class="lbl">Client Rating</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img reveal">
+        <div class="about-badge">15+ <small>Years of<br/>Excellence</small></div>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">About GA Elite</span>
+        <h2 class="display">Construction <span class="accent">Done Right.</span><br/>Period.</h2>
+        <p>GA Elite Development LLC was founded on a simple principle: every project deserves elite-level execution, regardless of size or scope. We're a full-service general contractor combining old-school craftsmanship with modern project management.</p>
+        <p>Our team handles every phase in-house — from the first sketch to the final walk-through — ensuring quality, accountability, and a build experience that's actually enjoyable.</p>
+        <ul>
+          <li>Licensed & Fully Insured</li>
+          <li>Transparent Fixed Pricing</li>
+          <li>In-House Crews</li>
+          <li>On-Time Guarantee</li>
+          <li>Premium Materials</li>
+          <li>Workmanship Warranty</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section id="services">
+  <div class="container">
+    <div class="section-head">
+      <div class="left reveal">
+        <span class="eyebrow">What We Do</span>
+        <h2 class="display">Our Core <span class="accent">Services</span></h2>
+      </div>
+      <div class="right reveal">
+        <p>Whether you're building from the ground up, transforming an existing space, or managing a complex project, our team brings the expertise, crews, and trade partnerships to deliver elite results — on time and on budget.</p>
+      </div>
+    </div>
+
+    <div class="services-grid">
+      <div class="service reveal">
+        <div class="service-num">/ 01</div>
+        <div class="service-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12L12 3l9 9"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg>
+        </div>
+        <h3>Residential Construction</h3>
+        <p>Custom homes and additions designed around how you actually live. We handle every detail from foundation to finish.</p>
+        <ul>
+          <li>Custom Home Builds</li>
+          <li>Home Additions</li>
+          <li>Foundation & Framing</li>
+          <li>Permits & Site Prep</li>
+        </ul>
+        <a href="#contact" class="more">Learn More →</a>
+      </div>
+
+      <div class="service reveal">
+        <div class="service-num">/ 02</div>
+        <div class="service-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        </div>
+        <h3>Remodeling & Renovation</h3>
+        <p>Transform kitchens, bathrooms, and entire homes with smart design and meticulous execution. Live better in the space you have.</p>
+        <ul>
+          <li>Kitchen Remodels</li>
+          <li>Bathroom Renovations</li>
+          <li>Whole-Home Remodels</li>
+          <li>Basement Finishing</li>
+        </ul>
+        <a href="#contact" class="more">Learn More →</a>
+      </div>
+
+      <div class="service reveal">
+        <div class="service-num">/ 03</div>
+        <div class="service-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </div>
+        <h3>General Contracting</h3>
+        <p>One team, one point of contact, total accountability. We coordinate every trade and every timeline so you don't have to.</p>
+        <ul>
+          <li>Project Management</li>
+          <li>Design-Build Services</li>
+          <li>Subcontractor Oversight</li>
+          <li>Budget & Schedule Control</li>
+        </ul>
+        <a href="#contact" class="more">Learn More →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="process" id="process">
+  <div class="container">
+    <div class="section-head">
+      <div class="left reveal">
+        <span class="eyebrow">How We Work</span>
+        <h2 class="display">A Process Built<br/>On <span class="accent">Trust</span></h2>
+      </div>
+      <div class="right reveal">
+        <p>Construction shouldn't be stressful. Our four-step process keeps you informed, in control, and confident from the first conversation to the final handoff.</p>
+      </div>
+    </div>
+
+    <div class="process-grid">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <h4>Consult</h4>
+        <p>We sit down to understand your vision, budget, and timeline — no pressure, no upsells. Just a real conversation about what you want to build.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">02</div>
+        <h4>Design</h4>
+        <p>Our team develops detailed plans and transparent fixed-price estimates so you know exactly what you're getting before we lift a hammer.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">03</div>
+        <h4>Build</h4>
+        <p>In-house crews execute with precision while your dedicated project manager keeps you updated at every milestone — no surprises.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">04</div>
+        <h4>Deliver</h4>
+        <p>Final walk-through, punch list, and a workmanship warranty backing every nail we drove. Your satisfaction is the only finish line.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section class="projects" id="projects">
+  <div class="container">
+    <div class="section-head">
+      <div class="left reveal">
+        <span class="eyebrow">Our Portfolio</span>
+        <h2 class="display">Recent <span class="accent">Projects</span></h2>
+      </div>
+      <div class="right reveal">
+        <p>A selection of homes, renovations, and builds we've delivered for clients across the region. Every project is a reflection of our standards and our promise.</p>
+      </div>
+    </div>
+
+    <div class="projects-grid reveal">
+      <div class="project p-1">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80" alt="Modern custom home" />
+        <div class="project-info"><span class="project-tag">Custom Home</span><h4>Modern Hillside Residence</h4></div>
+      </div>
+      <div class="project p-2">
+        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=900&q=80" alt="Kitchen remodel" />
+        <div class="project-info"><span class="project-tag">Kitchen Remodel</span><h4>Chef's Open-Concept Kitchen</h4></div>
+      </div>
+      <div class="project p-3">
+        <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=900&q=80" alt="Bathroom renovation" />
+        <div class="project-info"><span class="project-tag">Bath Renovation</span><h4>Spa-Style Master Bath</h4></div>
+      </div>
+      <div class="project p-4">
+        <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=900&q=80" alt="Whole-home remodel" />
+        <div class="project-info"><span class="project-tag">Whole-Home Remodel</span><h4>1920s Craftsman Revival</h4></div>
+      </div>
+      <div class="project p-5">
+        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900&q=80" alt="Home addition" />
+        <div class="project-info"><span class="project-tag">Addition</span><h4>Two-Story Family Wing</h4></div>
+      </div>
+      <div class="project p-6">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900&q=80" alt="Basement finish" />
+        <div class="project-info"><span class="project-tag">Basement Finish</span><h4>Entertainment Lounge Build-Out</h4></div>
+      </div>
+      <div class="project p-7">
+        <img src="https://images.unsplash.com/photo-1600210492493-0946911123ea?w=900&q=80" alt="New construction" />
+        <div class="project-info"><span class="project-tag">New Construction</span><h4>Suburban Family Home</h4></div>
+      </div>
+      <div class="project p-8">
+        <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=900&q=80" alt="Outdoor living" />
+        <div class="project-info"><span class="project-tag">Outdoor Living</span><h4>Covered Patio & Kitchen</h4></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <div class="section-head">
+      <div class="left reveal">
+        <span class="eyebrow">Client Stories</span>
+        <h2 class="display">What Our Clients<br/>Are <span class="accent">Saying</span></h2>
+      </div>
+      <div class="right reveal">
+        <p>The strongest measure of our work isn't the buildings — it's the clients who keep coming back and the referrals they send our way.</p>
+      </div>
+    </div>
+
+    <div class="t-grid">
+      <div class="t-card reveal">
+        <span class="quote-mark">"</span>
+        <p>From the first meeting to the final walk-through, GA Elite was the most professional crew we've ever worked with. They built our dream home on time and on budget — and the quality is unreal.</p>
+        <div class="t-meta">
+          <div class="t-avatar">M&amp;J</div>
+          <div><div class="name">Michael & Jennifer R.</div><div class="role">Custom Home Build</div></div>
+        </div>
+      </div>
+      <div class="t-card reveal">
+        <span class="quote-mark">"</span>
+        <p>We've remodeled three properties with GA Elite. They communicate constantly, never miss a deadline, and the craftsmanship is in a league of its own. They're the only contractor we'll use.</p>
+        <div class="t-meta">
+          <div class="t-avatar">DT</div>
+          <div><div class="name">David Thompson</div><div class="role">Repeat Client, Investor</div></div>
+        </div>
+      </div>
+      <div class="t-card reveal">
+        <span class="quote-mark">"</span>
+        <p>Our kitchen renovation transformed how we live. Their designer caught things we never would have thought of, and the finished result is genuinely better than we imagined. Worth every dollar.</p>
+        <div class="t-meta">
+          <div class="t-avatar">SK</div>
+          <div><div class="name">Sarah Klein</div><div class="role">Kitchen Remodel</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta">
+  <div class="container">
+    <div class="cta-eyebrow">Ready When You Are</div>
+    <h2 class="display">Let's Build Something <span class="accent">Elite</span> Together.</h2>
+    <p>Free consultations. Transparent pricing. Zero pressure. Get a no-obligation quote on your project today.</p>
+    <a href="#contact" class="btn btn-primary">Schedule a Consultation <span class="arr">→</span></a>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="reveal">
+        <span class="eyebrow">Get In Touch</span>
+        <h2 class="display">Let's Talk About<br/>Your <span class="accent">Project</span></h2>
+        <p class="lead">Reach out for a free consultation. We typically respond within one business day and will schedule a no-obligation site visit at your convenience.</p>
+
+        <ul class="info-list">
+          <li>
+            <div class="info-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div><div class="lbl">Phone</div><div class="val">[Your Phone Number]</div></div>
+          </li>
+          <li>
+            <div class="info-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div><div class="lbl">Email</div><div class="val">[your@email.com]</div></div>
+          </li>
+          <li>
+            <div class="info-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div><div class="lbl">Office</div><div class="val">[Your Office Address]</div></div>
+          </li>
+          <li>
+            <div class="info-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div><div class="lbl">Hours</div><div class="val">Mon–Fri: 7AM–6PM<br/>Sat: By Appointment</div></div>
+          </li>
+        </ul>
+      </div>
+
+      <form class="form reveal" onsubmit="return handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">First Name</label>
+            <input type="text" id="fname" required />
+          </div>
+          <div class="form-group">
+            <label for="lname">Last Name</label>
+            <input type="text" id="lname" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" required />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="service">Project Type</label>
+          <select id="service" required>
+            <option value="">Select a service...</option>
+            <option>Residential Construction</option>
+            <option>Remodeling & Renovation</option>
+            <option>General Contracting</option>
+            <option>Other / Not Sure</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="budget">Estimated Budget</label>
+          <select id="budget">
+            <option value="">Select range...</option>
+            <option>Under $50K</option>
+            <option>$50K – $150K</option>
+            <option>$150K – $500K</option>
+            <option>$500K+</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Tell us about your project</label>
+          <textarea id="message" rows="4" placeholder="What are you looking to build, remodel, or renovate?" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Send Message <span class="arr">→</span></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <div class="logo">
+          <span class="logo-mark">GA</span>
+          <span>GA <span style="color:var(--accent)">Elite</span> Development</span>
+        </div>
+        <p>Premier general contractor specializing in custom homes, remodeling, and full-service construction. Built on craftsmanship. Driven by integrity.</p>
+        <div class="socials">
+          <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></a>
+          <a href="#" aria-label="Houzz"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3v18l5-3v-6h4v6l5 3V3l-5 3v6h-4V6L5 3z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#services">Residential Construction</a></li>
+          <li><a href="#services">Remodeling & Renovation</a></li>
+          <li><a href="#services">General Contracting</a></li>
+          <li><a href="#services">Project Management</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#process">Our Process</a></li>
+          <li><a href="#projects">Portfolio</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="#contact">[Phone Number]</a></li>
+          <li><a href="#contact">[Email Address]</a></li>
+          <li><a href="#contact">[Office Address]</a></li>
+          <li><a href="#contact">Free Consultation</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <div>&copy; <span id="year"></span> GA Elite Development LLC. All rights reserved.</div>
+      <div>Licensed & Insured · License #[XXXXXX]</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Year
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Sticky nav state
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// Mobile menu
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.addEventListener('click', e => {
+  if(e.target.tagName === 'A') navLinks.classList.remove('open');
+});
+
+// Reveal on scroll
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// Form
+function handleSubmit(e){
+  e.preventDefault();
+  const btn = e.target.querySelector('button');
+  const original = btn.innerHTML;
+  btn.innerHTML = 'Sending...';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.innerHTML = '✓ Message Sent — We\'ll be in touch';
+    btn.style.background = '#16a34a';
+    btn.style.color = '#fff';
+    e.target.reset();
+    setTimeout(() => {
+      btn.innerHTML = original;
+      btn.disabled = false;
+      btn.style.background = '';
+      btn.style.color = '';
+    }, 4000);
+  }, 800);
+  return false;
+}
+</script>
+</body>
+</html>
